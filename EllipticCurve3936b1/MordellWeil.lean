@@ -114,7 +114,7 @@ theorem two_P0 : P0 + P0 = P2 := by
     norm_num
   · rw [hs]
     simp only [WeierstrassCurve.Affine.addY, WeierstrassCurve.Affine.negAddY,
-      WeierstrassCurve.Affine.addX, negY_E, E]
+      WeierstrassCurve.Affine.addX, E]
     norm_num
 
 /-- `3P₀ = 2P₀ + P₀ = (12388, 1378746)`. -/
@@ -131,7 +131,7 @@ theorem three_P0 : P2 + P0 = P3 := by
     norm_num
   · rw [hs]
     simp only [WeierstrassCurve.Affine.addY, WeierstrassCurve.Affine.negAddY,
-      WeierstrassCurve.Affine.addX, negY_E, E]
+      WeierstrassCurve.Affine.addX, E]
     norm_num
 
 /-- `3 • P₀ = (12388, 1378746)`. -/
