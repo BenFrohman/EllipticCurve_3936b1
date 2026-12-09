@@ -13,7 +13,7 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "lock_region_sha256": "763517d06dd93e14fb643a155ced3a50f9ea5e2e54bbc971aeb534d806bd6204",
+  "lock_region_sha256": "9f349664653356379d90aa3c079bc3256c7f84d558d87a72d484226634f08a01",
   "open_hypotheses": [
     "EllipticCurve3936b1.MordellWeil.GeneratedByP0",
     "EllipticCurve3936b1.MordellWeil.RankAtMostOne",

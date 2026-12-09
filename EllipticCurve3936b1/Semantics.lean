@@ -37,7 +37,7 @@ open EllipticCurve3936b1.MordellWeil EllipticCurve3936b1.IntegralPoints
 
 -- TRUTH-GATE LOCK BEGIN
 /-- The curve of the paper, `y² = x³ - x² - 12`, spelled out in Mathlib terms. -/
-local notation "Ecurve3936" => ({ a₁ := 0, a₂ := -1, a₃ := 0, a₄ := 0, a₆ := -12 } : WeierstrassCurve ℚ)
+local notation "Ecurve3936" => (WeierstrassCurve.mk 0 (-1) 0 0 (-12) : WeierstrassCurve ℚ)
 
 /-- Paper Theorem `thm:tors`.
 PAPER_QUOTE_BEGIN
