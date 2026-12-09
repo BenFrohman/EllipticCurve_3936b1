@@ -56,10 +56,11 @@ LMFDB data agree with all four; that is computer data, not a proof.
 
 ## Approval
 
-Approver: Benjamin Stanley Frohman, standing rule of 2026-11-24 3:31 AM CT: a transcription is
-approved when the statements match and the matching statement is kernel-checked. The kernel only
-certifies that a proof inhabits the locked proposition; whether a transcription is faithful to the
-English quote is for the author or an independent reviewer to confirm.
+Approver: **PENDING AUTHOR APPROVAL.** Benjamin Stanley Frohman has not yet signed off on the
+`paper_claim` transcriptions. The kernel only certifies that a proof inhabits the locked
+proposition; whether a transcription is faithful to the English quote needs the author's explicit
+sign-off, which is recorded here and in `truth-gate.lock.json` by a later pull request. Nothing is
+published before that.
 
 ## Locked quotes
 

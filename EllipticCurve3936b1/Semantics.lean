@@ -26,8 +26,7 @@ For every theorem of the paper there is one lock entry `<id>`:
 The named hypotheses `GeneratedByP0`, `RankAtMostOne`, `IntegralPointsComplete` and
 `IntegralXBound` are OPEN; nothing here proves them.
 
-Approval: the author's standing rule (Benjamin Stanley Frohman, 2026-11-24 3:31 AM CT): a
-transcription is approved when the statements match and the matching statement is kernel-checked.
+Approval: PENDING AUTHOR APPROVAL (see TRUTH_GATE.md); no sign-off has been given yet.
 -/
 
 namespace TruthGate

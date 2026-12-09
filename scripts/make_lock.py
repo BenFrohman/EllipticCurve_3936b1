@@ -57,8 +57,7 @@ lock = {
                         "EllipticCurve3936b1.MordellWeil.RankAtMostOne",
                         "EllipticCurve3936b1.IntegralPoints.IntegralPointsComplete",
                         "EllipticCurve3936b1.IntegralPoints.IntegralXBound"],
-    "approver": "Benjamin Stanley Frohman, standing rule of 2026-11-24 3:31 AM CT: a transcription is "
-                "approved when the statements match and the matching statement is kernel-checked",
+    "approver": "PENDING AUTHOR APPROVAL (Benjamin Stanley Frohman has not yet signed off on the paper_claim transcriptions)",
     "entries": [],
 }
 for e in entries:
