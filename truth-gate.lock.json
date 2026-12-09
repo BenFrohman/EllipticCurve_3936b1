@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "repo": "BenFrohman/EllipticCurve_3936b1",
+  "semantics_file": "EllipticCurve3936b1/Semantics.lean",
+  "audit_file": "EllipticCurve3936b1/TruthGateAudit.lean",
+  "paper_path": "paper/curve-3936b1.tex",
+  "paper_sha256": "d4cce8e8319b37dfa52f1bc3ee86aef55e4c520ef56c42a09874c33eabd5717f",
+  "paper_section": "Section 2 (Theorems 2.1 to 2.8) and the Scope of claims paragraph",
+  "scope_quote": "\\paragraph{Scope of claims.} The results this paper claims are exactly Theorems~\\ref{thm:tors}, \\ref{thm:inforder}, \\ref{thm:infinite}, \\ref{thm:multiples}, \\ref{thm:intbelow}, \\ref{thm:div1968}, \\ref{thm:nodouble} and~\\ref{thm:cond}; each is kernel-checked in Lean~4 with the standard axioms only, and the Named hypotheses~\\ref{hyp:gen}, \\ref{hyp:rank} and~\\ref{hyp:int} are open and are not claimed.",
+  "toolchain": "leanprover/lean4:v4.26.0",
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "lock_region_sha256": "763517d06dd93e14fb643a155ced3a50f9ea5e2e54bbc971aeb534d806bd6204",
+  "open_hypotheses": [
+    "EllipticCurve3936b1.MordellWeil.GeneratedByP0",
+    "EllipticCurve3936b1.MordellWeil.RankAtMostOne",
+    "EllipticCurve3936b1.IntegralPoints.IntegralPointsComplete",
+    "EllipticCurve3936b1.IntegralPoints.IntegralXBound"
+  ],
+  "approver": "Benjamin Stanley Frohman, standing rule of 2026-11-24 3:31 AM CT: a transcription is approved when the statements match and the matching statement is kernel-checked",
+  "entries": [
+    {
+      "id": "tors",
+      "label": "thm:tors",
+      "mainTheorems": [
+        "P2qJumps.Curve3936TorsionTrivial.torsion_trivial"
+      ],
+      "lockedTheorem": "TruthGate.tors_locked",
+      "quote": "\\begin{theorem}[Trivial torsion]\\label{thm:tors}\nLet $E\\colon y^2=x^3-x^2-12$ over $\\Q$. If $P\\in E(\\Q)$ and $nP=O$ for some integer $n\\ge 1$, then $P=O$. Lean: \\lean{P2qJumps.Curve3936TorsionTrivial.torsion_trivial}.\n\\end{theorem}",
+      "paperClaimSha256": "a6e35392fdc15dc9f8c77d9b102b9eff8fc245ce63ee43d9a139ed5ad160e308",
+      "formalClaimSha256": "7e0fe9acda909af612ff3723a12a298b889eef8cd3755b027c4937eac3ceec6f",
+      "correspondenceSha256": "98a4f81e5e3ae3b372dc69222a4b460e2e6ea3333e7f4eb21c1cc0c2b01a7cfd",
+      "lockedTheoremSha256": "9d0ddc2d59fdb8cc3eeb7d84ad06178cbcb65b3109a6624d7f2efc249ffcc9fd"
+    },
+    {
+      "id": "inforder",
+      "label": "thm:inforder",
+      "mainTheorems": [
+        "EllipticCurve3936b1.MordellWeil.zsmul_P0_injective"
+      ],
+      "lockedTheorem": "TruthGate.inforder_locked",
+      "quote": "\\begin{theorem}[A point of infinite order]\\label{thm:inforder}\nThe point $P_0=(4,6)$ lies on $E$, and for all integers $m,n$, if $mP_0=nP_0$ then $m=n$. Lean: \\lean{EllipticCurve3936b1.MordellWeil.zsmul_P0_injective}.\n\\end{theorem}",
+      "paperClaimSha256": "3f736b448c3411ecb868caa969f7481ccc6abaa7b6796734ab0ba9143a2e1a58",
+      "formalClaimSha256": "4a55f384756fe924842b1ccafb4f0b8fd52030ea4b619025fcf1d7b38687c0eb",
+      "correspondenceSha256": "08614b9e5a1e33a48c11fba37a9b6e06d0a37416156c2d7230d359032a522f7d",
+      "lockedTheoremSha256": "2011b1243a44c78fcd204a66633e8f36852002d7f39382532eea50a0e17cd0c9"
+    },
+    {
+      "id": "infinite",
+      "label": "thm:infinite",
+      "mainTheorems": [
+        "EllipticCurve3936b1.MordellWeil.points_infinite",
+        "EllipticCurve3936b1.MordellWeil.one_le_rank"
+      ],
+      "lockedTheorem": "TruthGate.infinite_locked",
+      "quote": "\\begin{theorem}[$E(\\Q)$ is infinite]\\label{thm:infinite}\nThe set $E(\\Q)$ is infinite, and the rank of $E(\\Q)$ as a $\\Z$-module is not $0$. Lean: \\lean{EllipticCurve3936b1.MordellWeil.points_infinite}, \\lean{EllipticCurve3936b1.MordellWeil.one_le_rank}.\n\\end{theorem}",
+      "paperClaimSha256": "693699769f9d62d1ef5dd66e2748233e24782ced3e0fa89b070dbeb2098aeecd",
+      "formalClaimSha256": "a4114ec953dda3a36df989c8375b2db48374d36d0a8417d932f0a8c539db1304",
+      "correspondenceSha256": "5dfb68a020e549c00f308db6e05884bdea80abdb45e848b061260c545dda15e1",
+      "lockedTheoremSha256": "5f388f6bff8cc22d074506542ece6d79841ae7c436120199f50dd404df3b1011"
+    },
+    {
+      "id": "multiples",
+      "label": "thm:multiples",
+      "mainTheorems": [
+        "EllipticCurve3936b1.MordellWeil.two_P0",
+        "EllipticCurve3936b1.MordellWeil.three_smul_P0"
+      ],
+      "lockedTheorem": "TruthGate.multiples_locked",
+      "quote": "\\begin{theorem}[Multiples of $P_0$]\\label{thm:multiples}\nThe points $(4,6)$, $(37/9,-172/27)$ and $(12388,1378746)$ lie on $E$, and $2P_0=(37/9,-172/27)$ and $3P_0=(12388,1378746)$. Lean: \\lean{EllipticCurve3936b1.MordellWeil.two_P0}, \\lean{EllipticCurve3936b1.MordellWeil.three_smul_P0}.\n\\end{theorem}",
+      "paperClaimSha256": "6042aba38ff7a47c2a3352975f63156953f70616d260112c691e73bd06e0a930",
+      "formalClaimSha256": "d46f3f7756743aa08fbb3f91196c8801017b91df99939f6f7bcbb52f44491798",
+      "correspondenceSha256": "b19d5ebb1cf9d19515972e173f876d3a1177e73d9427387e8164b4bea080d759",
+      "lockedTheoremSha256": "d591fe968956ca6060b96a481921fc03000a53cf434e5eea1627baddb6935ec1"
+    },
+    {
+      "id": "intbelow",
+      "label": "thm:intbelow",
+      "mainTheorems": [
+        "EllipticCurve3936b1.IntegralPoints.integral_points_below"
+      ],
+      "lockedTheorem": "TruthGate.intbelow_locked",
+      "quote": "\\begin{theorem}[Integral points with $x<20000$]\\label{thm:intbelow}\nIf $x,y$ are integers with $y^2=x^3-x^2-12$ and $x<20000$, then $(x,y)$ is one of $(4,6)$, $(4,-6)$, $(12388,1378746)$, $(12388,-1378746)$. Lean: \\lean{EllipticCurve3936b1.IntegralPoints.integral_points_below}.\n\\end{theorem}",
+      "paperClaimSha256": "98c672c008672bad959f1e832cba9f1da3029497d0b28ed00be8f665bef4e862",
+      "formalClaimSha256": "5514052f9d4a1496b394236f242963849d503c3a7ba27e2204718563a858bcf8",
+      "correspondenceSha256": "942894868c3e509ef98e65d347be425fd69b89940ee59f5400ca0d50168f57a3",
+      "lockedTheoremSha256": "7eb916ce78a4f013dd6f1bcf7b1557ca103624b24f989e7540532feb1b849af0"
+    },
+    {
+      "id": "div1968",
+      "label": "thm:div1968",
+      "mainTheorems": [
+        "P2qJumps.Curve3936.integral_point_y_dvd_1968"
+      ],
+      "lockedTheorem": "TruthGate.div1968_locked",
+      "quote": "\\begin{theorem}[Divisor table of $1968$]\\label{thm:div1968}\nIf $x,y$ are integers with $y^2=x^3-x^2-12$ and $y$ divides $1968$, then $(x,y)=(4,6)$ or $(x,y)=(4,-6)$. Lean: \\lean{P2qJumps.Curve3936.integral_point_y_dvd_1968}.\n\\end{theorem}",
+      "paperClaimSha256": "c32c92591f7680bb7658e255092e5a744715eef4493de874b4c992e5eeabebeb",
+      "formalClaimSha256": "c307f787ce24f7dadc02be291c5d46a835c21d17f9312cacd789a7f55b739f50",
+      "correspondenceSha256": "cc0628b00dc7f55d5e194d28016f65ff823b8dbed17d46a0a4692a087002cc3f",
+      "lockedTheoremSha256": "76524111ca51c681112366bdbad11053e7fac3dbb455602e4066a32d991a8698"
+    },
+    {
+      "id": "nodouble",
+      "label": "thm:nodouble",
+      "mainTheorems": [
+        "P2qJumps.Curve3936.no_point_integral_doubling"
+      ],
+      "lockedTheorem": "TruthGate.nodouble_locked",
+      "quote": "\\begin{theorem}[No integral double]\\label{thm:nodouble}\nThere are no integers $x,y,x_2$ with $y^2=x^3-x^2-12$ and $4y^2(x_2+2x-1)=(3x^2-2x)^2$. Lean: \\lean{P2qJumps.Curve3936.no_point_integral_doubling}.\n\\end{theorem}",
+      "paperClaimSha256": "f85c02433f17fd28fe1595f2c8f0390100335ff5f18298bf17972b19429f449a",
+      "formalClaimSha256": "7bf3c9724453e6b72195786a7531bf38225d386e9fc9ed8b58558c7d8b07ad2c",
+      "correspondenceSha256": "fb64a5934ea078be13c2b9a9549c457d06f45acde932a4d33493e8c6abb0189b",
+      "lockedTheoremSha256": "3f3adf0041a6fa48b12dab7070c5b68afd0ac7aae72a86da9fdcb6f6ef2e26dc"
+    },
+    {
+      "id": "cond",
+      "label": "thm:cond",
+      "mainTheorems": [
+        "EllipticCurve3936b1.IntegralPoints.complete_of_bound",
+        "EllipticCurve3936b1.IntegralPoints.bound_of_complete"
+      ],
+      "lockedTheorem": "TruthGate.cond_locked",
+      "quote": "\\begin{theorem}[Integral points: reduction to a bound]\\label{thm:cond}\nThe following are equivalent: (i) every integral solution of $y^2=x^3-x^2-12$ has $x<20000$; (ii) the integral solutions of $y^2=x^3-x^2-12$ are exactly $(4,\\pm 6)$ and $(12388,\\pm 1378746)$. Lean: \\lean{EllipticCurve3936b1.IntegralPoints.complete_of_bound}, \\lean{EllipticCurve3936b1.IntegralPoints.bound_of_complete}.\n\\end{theorem}",
+      "paperClaimSha256": "ac2e6e083f84e4ffb69d813d5eb2c3dbd97a7df41c033834260a9c5d54d29629",
+      "formalClaimSha256": "abb0fa5d1c3d75b4d0d52c0eba71074594d5d8d65e778050f29ea7715440e67e",
+      "correspondenceSha256": "5d4eb0a5ac9df38fc6fb0bb32153f816b6560879bc0444891625b32e22142da8",
+      "lockedTheoremSha256": "0236779a1346729c551f2275e54b121cd257c86c038be414ff24e69f9cff156a"
+    }
+  ]
+}

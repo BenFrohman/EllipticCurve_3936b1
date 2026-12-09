@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The elliptic curve 3936.b1: trivial torsion, a point of infinite order and the integral points with x < 20000, kernel-checked in Lean 4"
+authors:
+  - family-names: Frohman
+    given-names: Benjamin Stanley
+    orcid: "https://orcid.org/0009-0006-7068-3718"
+    affiliation: "Independent Researcher, Texas, United States"
+license: Apache-2.0
+repository-code: "https://github.com/BenFrohman/EllipticCurve_3936b1"
+date-released: 2026-12-09

@@ -1,0 +1,18 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 license.
+name = "EllipticCurve3936b1"
+version = "0.1.0"
+keywords = ["elliptic-curve", "3936.b1", "torsion", "integral-points", "mordell-weil"]
+defaultTargets = ["EllipticCurve3936b1"]
+
+# PIN: Lean 4.26.0 + Mathlib v4.26.0 (matches lean-toolchain and lake-manifest.json; the same pin
+# as BenFrohman/p2q-jumps-lean, from which the 3936.b1 torsion modules are taken unchanged).
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.26.0"
+
+# Every module under EllipticCurve3936b1/ and the root module EllipticCurve3936b1.lean are built
+# (auto-discovered, no skip list).
+[[lean_lib]]
+name = "EllipticCurve3936b1"
+globs = ["EllipticCurve3936b1", "EllipticCurve3936b1.+"]

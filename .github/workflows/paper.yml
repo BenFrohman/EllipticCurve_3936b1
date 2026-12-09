@@ -1,0 +1,76 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 license.
+# Builds paper/curve-3936b1.tex with Tectonic (XeLaTeX engine) and uploads the PDF, the tex,
+# SHA256SUMS and BUILD.txt (artifact paper-pdf). Fails if the tex sha256 differs from the one
+# pinned in truth-gate.lock.json, on any TeX error and on any undefined reference or citation.
+# SOURCE_DATE_EPOCH is fixed so the PDF bytes are reproducible.
+name: Paper PDF
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pdf:
+    name: Paper PDF (Tectonic)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # 2026-12-09T00:00:00Z. Fixed, so the PDF (creation date, ids) is byte-reproducible.
+      SOURCE_DATE_EPOCH: "1796774400"
+      TECTONIC_VERSION: "0.15.0"
+      TECTONIC_SHA256: "dfb82876f2986862996e564fa507a9e576e0c1e3bee63c2c1bd677c2543e6407"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: tex sha256 must equal the sha256 pinned in the Truth Gate lock
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, sys
+          lock = json.load(open("truth-gate.lock.json", encoding="utf-8"))
+          path, want = lock["paper_path"], lock["paper_sha256"]
+          got = hashlib.sha256(open(path, "rb").read()).hexdigest()
+          print("lock:", path, want)
+          print("file:", path, got)
+          if got != want:
+              print("FAIL: tex sha256 does not match the lock")
+              sys.exit(1)
+          print("OK: tex sha256 matches the lock")
+          PY
+      - name: Install Tectonic (pinned release, sha256-verified)
+        run: |
+          set -euo pipefail
+          curl -sSfL -o tectonic.tar.gz "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40${TECTONIC_VERSION}/tectonic-${TECTONIC_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          echo "${TECTONIC_SHA256}  tectonic.tar.gz" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf tectonic.tar.gz -C "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Build the PDF (Tectonic, XeLaTeX engine)
+        working-directory: paper
+        run: |
+          set -euo pipefail
+          tectonic --version
+          tectonic -X compile --keep-logs curve-3936b1.tex
+          if grep -E "(Reference|Citation) .* undefined|LaTeX Error|Emergency stop" curve-3936b1.log; then
+            echo "FAIL: undefined reference or citation, or a TeX error"
+            exit 1
+          fi
+          echo "OK: no undefined reference or citation"
+      - name: sha256 of tex and pdf
+        run: |
+          set -euo pipefail
+          mkdir -p paper-out
+          cp paper/curve-3936b1.pdf paper/curve-3936b1.tex paper-out/
+          (cd paper-out && sha256sum curve-3936b1.tex curve-3936b1.pdf | tee SHA256SUMS)
+          echo "SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}" > paper-out/BUILD.txt
+          echo "tectonic ${TECTONIC_VERSION} (sha256 ${TECTONIC_SHA256})" >> paper-out/BUILD.txt
+          echo "commit $(git rev-parse HEAD)" >> paper-out/BUILD.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-pdf
+          path: paper-out/
