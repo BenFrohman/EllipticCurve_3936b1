@@ -1,0 +1,10 @@
+[
+ {"id": "tors", "label": "thm:tors", "mains": ["P2qJumps.Curve3936TorsionTrivial.torsion_trivial"]},
+ {"id": "inforder", "label": "thm:inforder", "mains": ["EllipticCurve3936b1.MordellWeil.zsmul_P0_injective"]},
+ {"id": "infinite", "label": "thm:infinite", "mains": ["EllipticCurve3936b1.MordellWeil.points_infinite", "EllipticCurve3936b1.MordellWeil.one_le_rank"]},
+ {"id": "multiples", "label": "thm:multiples", "mains": ["EllipticCurve3936b1.MordellWeil.two_P0", "EllipticCurve3936b1.MordellWeil.three_smul_P0"]},
+ {"id": "intbelow", "label": "thm:intbelow", "mains": ["EllipticCurve3936b1.IntegralPoints.integral_points_below"]},
+ {"id": "div1968", "label": "thm:div1968", "mains": ["P2qJumps.Curve3936.integral_point_y_dvd_1968"]},
+ {"id": "nodouble", "label": "thm:nodouble", "mains": ["P2qJumps.Curve3936.no_point_integral_doubling"]},
+ {"id": "cond", "label": "thm:cond", "mains": ["EllipticCurve3936b1.IntegralPoints.complete_of_bound", "EllipticCurve3936b1.IntegralPoints.bound_of_complete"]}
+]

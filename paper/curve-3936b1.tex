@@ -1,0 +1,122 @@
+% Author: Benjamin Stanley Frohman
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Benjamin Stanley Frohman. Paper: CC BY 4.0. Lean code: Apache-2.0.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{definition}
+\newtheorem{hyp}[theorem]{Named hypothesis (OPEN)}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\usepackage{xurl}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+
+\title{The elliptic curve 3936.b1: trivial torsion, a point of infinite order\\ and the integral points with $x<20000$, kernel-checked in Lean~4}
+\author{Benjamin Stanley Frohman\\ Independent Researcher, Texas, United States\\ ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}}
+\date{9 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the rational points of the single elliptic curve $E\colon y^2=x^3-x^2-12$ (LMFDB label 3936.b1). In Lean~4 with Mathlib, using only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, we prove: $E(\Q)$ has no nonzero point of finite order; the point $P_0=(4,6)$ has infinite order, so $E(\Q)$ is infinite and its rank is at least~$1$ (in particular the rank is not~$0$); $2P_0=(37/9,-172/27)$ and $3P_0=(12388,1378746)$; the only integral points with $x<20000$ are $(4,\pm 6)$ and $(12388,\pm 1378746)$; and two results from the divisor $1968$ of a resultant identity. We do not prove that the rank is exactly~$1$, that $P_0$ generates $E(\Q)$, or that the list of integral points is complete; these are stated as named open hypotheses. The paper concerns points on one curve. It says nothing about polynomial bijections $\Q\times\Q\to\Q$.
+\end{abstract}
+
+\section{Introduction}
+
+Let $E$ be the elliptic curve over $\Q$ with Weierstrass coefficients $[a_1,a_2,a_3,a_4,a_6]=[0,-1,0,0,-12]$, that is $y^2=x^3-x^2-12$. Its discriminant is $-62976=-2^9\cdot 3\cdot 41$. The LMFDB~\cite{LMFDB} lists it as 3936.b1 (conductor $3936=2^5\cdot 3\cdot 41$, $j=-8/123$), with rank~$1$, trivial torsion, generator $(4,6)$ and integral points with $x\in\{4,12388\}$. These database entries are computer data and are cited only as data; none of them is used as a proof.
+
+The curve comes from the study of numbers $N$ of shape $p^2q$ in the repository \lean{BenFrohman/p2q-jumps-lean}: in the case $N=r^3s$ one needs $r^2\mid p^3-p^2-12$, the cubic on the right of $E$. The trivial-torsion theorem (pull request~\#46, merge \lean{7fd9aaa}) and the divisor-table results below were first proved there; this repository takes those modules unchanged, with only their import paths adapted, and adds the results on the point of infinite order and on integral points.
+
+\paragraph{What this paper is not about.} The paper is about rational and integral points on the one curve $E$. It does not address whether there is a polynomial bijection $\Q\times\Q\to\Q$, and nothing here bears on that question.
+
+\paragraph{Scope of claims.} The results this paper claims are exactly Theorems~\ref{thm:tors}, \ref{thm:inforder}, \ref{thm:infinite}, \ref{thm:multiples}, \ref{thm:intbelow}, \ref{thm:div1968}, \ref{thm:nodouble} and~\ref{thm:cond}; each is kernel-checked in Lean~4 with the standard axioms only, and the Named hypotheses~\ref{hyp:gen}, \ref{hyp:rank} and~\ref{hyp:int} are open and are not claimed.
+
+Throughout, $E(\Q)$ is Mathlib's group of points \lean{WeierstrassCurve.Affine.Point} of the model above over $\Q$, with its group law, and $O$ is its zero.
+
+\section{Results}
+
+\begin{theorem}[Trivial torsion]\label{thm:tors}
+Let $E\colon y^2=x^3-x^2-12$ over $\Q$. If $P\in E(\Q)$ and $nP=O$ for some integer $n\ge 1$, then $P=O$. Lean: \lean{P2qJumps.Curve3936TorsionTrivial.torsion_trivial}.
+\end{theorem}
+
+\begin{theorem}[A point of infinite order]\label{thm:inforder}
+The point $P_0=(4,6)$ lies on $E$, and for all integers $m,n$, if $mP_0=nP_0$ then $m=n$. Lean: \lean{EllipticCurve3936b1.MordellWeil.zsmul_P0_injective}.
+\end{theorem}
+
+\begin{theorem}[$E(\Q)$ is infinite]\label{thm:infinite}
+The set $E(\Q)$ is infinite, and the rank of $E(\Q)$ as a $\Z$-module is not $0$. Lean: \lean{EllipticCurve3936b1.MordellWeil.points_infinite}, \lean{EllipticCurve3936b1.MordellWeil.one_le_rank}.
+\end{theorem}
+
+\begin{theorem}[Multiples of $P_0$]\label{thm:multiples}
+The points $(4,6)$, $(37/9,-172/27)$ and $(12388,1378746)$ lie on $E$, and $2P_0=(37/9,-172/27)$ and $3P_0=(12388,1378746)$. Lean: \lean{EllipticCurve3936b1.MordellWeil.two_P0}, \lean{EllipticCurve3936b1.MordellWeil.three_smul_P0}.
+\end{theorem}
+
+\begin{theorem}[Integral points with $x<20000$]\label{thm:intbelow}
+If $x,y$ are integers with $y^2=x^3-x^2-12$ and $x<20000$, then $(x,y)$ is one of $(4,6)$, $(4,-6)$, $(12388,1378746)$, $(12388,-1378746)$. Lean: \lean{EllipticCurve3936b1.IntegralPoints.integral_points_below}.
+\end{theorem}
+
+\begin{theorem}[Divisor table of $1968$]\label{thm:div1968}
+If $x,y$ are integers with $y^2=x^3-x^2-12$ and $y$ divides $1968$, then $(x,y)=(4,6)$ or $(x,y)=(4,-6)$. Lean: \lean{P2qJumps.Curve3936.integral_point_y_dvd_1968}.
+\end{theorem}
+
+\begin{theorem}[No integral double]\label{thm:nodouble}
+There are no integers $x,y,x_2$ with $y^2=x^3-x^2-12$ and $4y^2(x_2+2x-1)=(3x^2-2x)^2$. Lean: \lean{P2qJumps.Curve3936.no_point_integral_doubling}.
+\end{theorem}
+
+\begin{theorem}[Integral points: reduction to a bound]\label{thm:cond}
+The following are equivalent: (i) every integral solution of $y^2=x^3-x^2-12$ has $x<20000$; (ii) the integral solutions of $y^2=x^3-x^2-12$ are exactly $(4,\pm 6)$ and $(12388,\pm 1378746)$. Lean: \lean{EllipticCurve3936b1.IntegralPoints.complete_of_bound}, \lean{EllipticCurve3936b1.IntegralPoints.bound_of_complete}.
+\end{theorem}
+
+\section{Proofs}
+
+\paragraph{Theorem~\ref{thm:tors}.} The proof avoids the Nagell--Lutz theorem, which is not in Mathlib. For a point $(x,y)$ of $E(\Q)$ one has $y\ne 0$, because the cubic has no rational root, and Mathlib's doubling formula gives $x(2P)=(x^4+96x-48)/(4(x^3-x^2-12))$. With $H(x)=\max(|\mathrm{num}\,x|,\mathrm{den}\,x)$, a resultant argument built on $(3x-164)(x^3-x^2-12)+(-x^2+55x-18)(3x^2-2x)=1968$ gives $H(x)^4\le 57450000\,H(x(2P))$. If $P\ne O$ is torsion, the finite set of nonzero multiples of $P$ is closed under doubling; a point of maximal height in it has $H^3\le 57450000$, so $H\le 385$. A kernel-evaluated table (\lean{decide +kernel}) shows that the only such points have $x=4$ or $x=37/9$, and $x(2\cdot(4,\cdot))=37/9$ while $x(2\cdot(37/9,\cdot))=4148641/1065024$ has height $4148641>385$, a contradiction.
+
+\paragraph{Theorems~\ref{thm:inforder} and~\ref{thm:infinite}.} $P_0\ne O$, so by Theorem~\ref{thm:tors} it is not torsion; hence $n\mapsto nP_0$ is injective on $\Z$, $E(\Q)$ is infinite, and the one-element family $(P_0)$ is $\Z$-linearly independent, which gives $1\le\operatorname{rank}_{\Z}E(\Q)$ (Mathlib's \lean{Module.rank}).
+
+\paragraph{Theorem~\ref{thm:multiples}.} Direct computation with Mathlib's addition formulas: the tangent slope at $(4,6)$ is $10/3$ and the chord slope through $(37/9,-172/27)$ and $(4,6)$ is $-334/3$.
+
+\paragraph{Theorem~\ref{thm:intbelow}.} For $x\le 1$ the right-hand side is negative. For $0\le x<20000$, a kernel-evaluated table in twenty blocks of $1000$ checks that $x^3-x^2-12$ lies strictly between $r^2$ and $(r+1)^2$ for an explicit $r$, unless $x\in\{4,12388\}$. The value of $y$ then follows from $y^2=36$ or $y^2=1378746^2$.
+
+\paragraph{Theorems~\ref{thm:div1968} and~\ref{thm:nodouble}.} If $y\mid 1968$ then $|y|\le 1968$, so $x\le 157$, and a kernel table over the twenty divisors of $1968$ leaves $(4,\pm 6)$. If $4y^2(x_2+2x-1)=(3x^2-2x)^2$ then $y\mid 3x^2-2x$, and the resultant identity gives $y\mid 1968$; so $(x,y)=(4,\pm6)$, and $144(x_2+7)=1600$ has no integer solution.
+
+\paragraph{Theorem~\ref{thm:cond}.} (i)$\Rightarrow$(ii) is Theorem~\ref{thm:intbelow}; (ii)$\Rightarrow$(i) is immediate.
+
+\section{Open statements}
+
+The following are stated in Lean as named propositions and are not proved. They are never used as axioms.
+
+\begin{hyp}[\lean{EllipticCurve3936b1.MordellWeil.GeneratedByP0}]\label{hyp:gen}
+Every $Q\in E(\Q)$ equals $nP_0$ for some $n\in\Z$.
+\end{hyp}
+
+\begin{hyp}[\lean{EllipticCurve3936b1.MordellWeil.RankAtMostOne}]\label{hyp:rank}
+$\operatorname{rank}_{\Z}E(\Q)\le 1$.
+\end{hyp}
+
+\begin{hyp}[\lean{EllipticCurve3936b1.IntegralPoints.IntegralPointsComplete}]\label{hyp:int}
+The integral solutions of $y^2=x^3-x^2-12$ are exactly $(4,\pm 6)$ and $(12388,\pm 1378746)$.
+\end{hyp}
+
+\begin{remark}
+LMFDB data agree with all three. A proof of Named hypotheses~\ref{hyp:gen} and~\ref{hyp:rank} needs a full $2$-descent; since $E$ has no rational $2$-torsion this runs over the cubic field $\Q(\theta)$, $\theta^3-\theta^2-12=0$, and needs its class group and units, plus a saturation argument for Named hypothesis~\ref{hyp:gen}. A proof of Named hypothesis~\ref{hyp:int} needs a lower bound for linear forms in elliptic logarithms and a reduction step. None of this is formalized in Lean or Mathlib today. A rank-$0$ claim for this curve is false by Theorem~\ref{thm:infinite}.
+\end{remark}
+
+\section{Reproducibility}
+
+The Lean development is in the repository \lean{BenFrohman/EllipticCurve_3936b1} (Lean \lean{v4.26.0}, Mathlib \lean{v4.26.0}). Continuous integration is authoritative: it builds every module, runs \texttt{\#print axioms} on every theorem, replays every module through Lean's external kernel checker, and runs the Truth Gate, which locks each theorem of this paper to an independent Lean transcription (\lean{EllipticCurve3936b1/Semantics.lean}) proved equivalent to the Lean statement. Rebuild with \lean{lake exe cache get && lake build}. No \lean{sorry}, \lean{admit} or \lean{native_decide} is used, and no axiom is added.
+
+\paragraph{Licence.} This paper is licensed under CC BY 4.0; the Lean code is licensed under Apache-2.0.
+
+\begin{thebibliography}{9}
+\bibitem{LMFDB} The LMFDB Collaboration, \emph{The L-functions and modular forms database}, elliptic curve 3936.b1, \url{https://www.lmfdb.org/EllipticCurve/Q/3936/b/1}, accessed 16 November 2026.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, CPP 2020.
+\bibitem{Silverman} J.~H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009.
+\end{thebibliography}
+\end{document}
