@@ -65,7 +65,7 @@ published before that.
 ## Locked quotes
 
 <!-- QUOTES BEGIN -->
-Paper: `paper/curve-3936b1.tex`, sha256 `d4cce8e8319b37dfa52f1bc3ee86aef55e4c520ef56c42a09874c33eabd5717f`.
+Paper: `paper/curve-3936b1.tex`, sha256 `33ae8cb84dd5e949b04b46da340107c1cabc16ca42441ccd6a83d0dbd3ae307d`.
 
 Scope of claims (verbatim):
 
