@@ -1,0 +1,6 @@
+.lake/
+build/
+truth-gate-report/
+paper/*.pdf
+paper/*.log
+cert-out/
