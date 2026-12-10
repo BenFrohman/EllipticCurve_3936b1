@@ -20,7 +20,7 @@
 \title{The elliptic curve 3936.b1: trivial torsion, a point of infinite order\\ and the integral points with $x<20000$, kernel-checked in Lean~4}
 \author{Benjamin Stanley Frohman\\ Independent Researcher, Texas, United States\\ ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}}
 \newcommand{\paperdoi}{10.5281/zenodo.25069660}
-\date{9 December 2026\\[2pt]\small DOI \href{https://doi.org/\paperdoi}{\nolinkurl{\paperdoi}}}
+\date{10 December 2026\\[2pt]\small DOI \href{https://doi.org/\paperdoi}{\nolinkurl{\paperdoi}}}
 
 \begin{document}
 \maketitle
@@ -111,7 +111,7 @@ LMFDB data agree with all three. A proof of Named hypotheses~\ref{hyp:gen} and~\
 
 \section{Reproducibility}
 
-The Lean development is in the repository \lean{BenFrohman/EllipticCurve_3936b1} (Lean \lean{v4.26.0}, Mathlib \lean{v4.26.0}). Continuous integration is authoritative: it builds every module, runs \texttt{\#print axioms} on every theorem, replays every module through Lean's external kernel checker, and runs the Truth Gate, which locks each theorem of this paper to an independent Lean transcription (\lean{EllipticCurve3936b1/Semantics.lean}) proved equivalent to the Lean statement. All eight transcriptions were \emph{approved by the author on 2026-12-10}. Rebuild with \lean{lake exe cache get && lake build}. No \lean{sorry}, \lean{admit} or \lean{native_decide} is used, and no axiom is added.
+The Lean development is in the repository \lean{BenFrohman/EllipticCurve_3936b1} (Lean \lean{v4.26.0}, Mathlib \lean{v4.26.0}). Continuous integration is authoritative: it builds every module, runs \texttt{\#print axioms} on every theorem, replays every module through Lean's external kernel checker, and runs the Truth Gate, which locks each theorem of this paper to an independent Lean transcription (\lean{EllipticCurve3936b1/Semantics.lean}) proved equivalent to the Lean statement. Rebuild with \lean{lake exe cache get && lake build}. No \lean{sorry}, \lean{admit} or \lean{native_decide} is used, and no axiom is added.
 
 \paragraph{Licence.} This paper is licensed under CC BY 4.0; the Lean code is licensed under Apache-2.0.\quad DOI \href{https://doi.org/\paperdoi}{\nolinkurl{\paperdoi}}.
 

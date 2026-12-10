@@ -69,7 +69,7 @@ and a new lock.
 ## Locked quotes
 
 <!-- QUOTES BEGIN -->
-Paper: `paper/curve-3936b1.tex`, sha256 `190f0896726ba25bc8ff2d1a9f13c385e1ba62af2d434e97fe749afbd0d3598c`.
+Paper: `paper/curve-3936b1.tex`, sha256 `9a4b2b5b73b43c2c73d0b90c7f64fb47372a062129af6b83f528dd9bcacf93b2`.
 
 Scope of claims (verbatim):
 

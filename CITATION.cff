@@ -13,7 +13,7 @@ doi: "10.5281/zenodo.25069660"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25069660"
-    description: "Zenodo DOI reserved for the v2 draft of this paper (draft record 25069660, concept record 25024160)"
+    description: "Zenodo DOI of version 2 of this paper (published record 25069660, https://zenodo.org/records/25069660; concept record 25024160)"
   - type: doi
     value: "10.5281/zenodo.25024161"
     description: "Zenodo DOI of the previous version v1"
