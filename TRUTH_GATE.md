@@ -56,16 +56,20 @@ LMFDB data agree with all four; that is computer data, not a proof.
 
 ## Approval
 
-Approver: **PENDING AUTHOR APPROVAL.** Benjamin Stanley Frohman has not yet signed off on the
-`paper_claim` transcriptions. The kernel only certifies that a proof inhabits the locked
-proposition; whether a transcription is faithful to the English quote needs the author's explicit
-sign-off, which is recorded here and in `truth-gate.lock.json` by a later pull request. Nothing is
-published before that.
+All 8 `paper_claim` transcriptions (lock entries `tors`, `inforder`, `infinite`, `multiples`,
+`intbelow`, `div1968`, `nodouble`, `cond`) were **approved by the author on 2026-12-10**. Benjamin
+Stanley Frohman signed off in his own typed words at 10:38 AM CT with "i sign off." (Benjamin Stanley Frohman, 2026-12-10 10:38 AM CT; direct reply in his Zenodo Depositor chat quoting a list that included "Curve 3936.b1 draft 25024161 can't publish until you sign off on its 8 transcriptions."). This is
+recorded in `truth-gate.lock.json` (field `approver`, the structured field `approval`, and the
+`approval`/`approvalEvidence` fields of every entry). Scope: the 8 lock entries of this repository
+only; this sign-off does not cover p2q-genus3-curve. The kernel only certifies that a proof
+inhabits the locked proposition; the author's sign-off confirms that each transcription is faithful
+to the English quote. A change to a locked statement needs the author's explicit approval again
+and a new lock.
 
 ## Locked quotes
 
 <!-- QUOTES BEGIN -->
-Paper: `paper/curve-3936b1.tex`, sha256 `33ae8cb84dd5e949b04b46da340107c1cabc16ca42441ccd6a83d0dbd3ae307d`.
+Paper: `paper/curve-3936b1.tex`, sha256 `8975bd9e83e84367ca3b16874968a25219036b57643b9ee5915d9d4511b4840f`.
 
 Scope of claims (verbatim):
 

@@ -51,6 +51,11 @@ transcription, proved equivalent in both directions), hashed in
 [`truth-gate.lock.json`](truth-gate.lock.json) and audited in the Lean kernel by
 [`EllipticCurve3936b1/TruthGateAudit.lean`](EllipticCurve3936b1/TruthGateAudit.lean).
 
+**All 8 transcriptions were approved by the author on 2026-12-10**: Benjamin Stanley Frohman signed
+off in his own typed words at 10:38 AM CT with "i sign off.", a direct reply in his Zenodo Depositor
+chat quoting a list that included "Curve 3936.b1 draft 25024161 can't publish until you sign off on
+its 8 transcriptions." This covers the 8 lock entries of this repository only.
+
 ## Build
 
 CI is authoritative (Lean CI, kernel certificate with `#print axioms` on every theorem and an

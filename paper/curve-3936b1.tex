@@ -111,7 +111,7 @@ LMFDB data agree with all three. A proof of Named hypotheses~\ref{hyp:gen} and~\
 
 \section{Reproducibility}
 
-The Lean development is in the repository \lean{BenFrohman/EllipticCurve_3936b1} (Lean \lean{v4.26.0}, Mathlib \lean{v4.26.0}). Continuous integration is authoritative: it builds every module, runs \texttt{\#print axioms} on every theorem, replays every module through Lean's external kernel checker, and runs the Truth Gate, which locks each theorem of this paper to an independent Lean transcription (\lean{EllipticCurve3936b1/Semantics.lean}) proved equivalent to the Lean statement. Rebuild with \lean{lake exe cache get && lake build}. No \lean{sorry}, \lean{admit} or \lean{native_decide} is used, and no axiom is added.
+The Lean development is in the repository \lean{BenFrohman/EllipticCurve_3936b1} (Lean \lean{v4.26.0}, Mathlib \lean{v4.26.0}). Continuous integration is authoritative: it builds every module, runs \texttt{\#print axioms} on every theorem, replays every module through Lean's external kernel checker, and runs the Truth Gate, which locks each theorem of this paper to an independent Lean transcription (\lean{EllipticCurve3936b1/Semantics.lean}) proved equivalent to the Lean statement. All eight transcriptions were \emph{approved by the author on 2026-12-10}. Rebuild with \lean{lake exe cache get && lake build}. No \lean{sorry}, \lean{admit} or \lean{native_decide} is used, and no axiom is added.
 
 \paragraph{Licence.} This paper is licensed under CC BY 4.0; the Lean code is licensed under Apache-2.0.\quad DOI \href{https://doi.org/\paperdoi}{\nolinkurl{\paperdoi}}.
 

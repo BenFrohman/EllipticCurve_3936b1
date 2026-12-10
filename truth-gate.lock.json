@@ -4,7 +4,7 @@
   "semantics_file": "EllipticCurve3936b1/Semantics.lean",
   "audit_file": "EllipticCurve3936b1/TruthGateAudit.lean",
   "paper_path": "paper/curve-3936b1.tex",
-  "paper_sha256": "33ae8cb84dd5e949b04b46da340107c1cabc16ca42441ccd6a83d0dbd3ae307d",
+  "paper_sha256": "8975bd9e83e84367ca3b16874968a25219036b57643b9ee5915d9d4511b4840f",
   "paper_section": "Section 2 (Theorems 2.1 to 2.8) and the Scope of claims paragraph",
   "scope_quote": "\\paragraph{Scope of claims.} The results this paper claims are exactly Theorems~\\ref{thm:tors}, \\ref{thm:inforder}, \\ref{thm:infinite}, \\ref{thm:multiples}, \\ref{thm:intbelow}, \\ref{thm:div1968}, \\ref{thm:nodouble} and~\\ref{thm:cond}; each is kernel-checked in Lean~4 with the standard axioms only, and the Named hypotheses~\\ref{hyp:gen}, \\ref{hyp:rank} and~\\ref{hyp:int} are open and are not claimed.",
   "toolchain": "leanprover/lean4:v4.26.0",
@@ -20,10 +20,23 @@
     "EllipticCurve3936b1.IntegralPoints.IntegralPointsComplete",
     "EllipticCurve3936b1.IntegralPoints.IntegralXBound"
   ],
-  "approver": "PENDING AUTHOR APPROVAL (Benjamin Stanley Frohman has not yet signed off on the paper_claim transcriptions)",
+  "approver": "APPROVED by the author on 2026-12-10: Benjamin Stanley Frohman signed off on all 8 paper_claim transcriptions in his own typed words at 10:38 AM CT with \"i sign off.\" (Benjamin Stanley Frohman, 2026-12-10 10:38 AM CT; direct reply in his Zenodo Depositor chat quoting a list that included \"Curve 3936.b1 draft 25024161 can't publish until you sign off on its 8 transcriptions.\"). Scope: the 8 lock entries of this repository only (tors, inforder, infinite, multiples, intbelow, div1968, nodouble, cond); not p2q-genus3-curve.",
+  "approval": {
+    "status": "APPROVED",
+    "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
+    "approvedBy": "Benjamin Stanley Frohman",
+    "approvedAt": "2026-12-10 10:38 AM CT",
+    "evidence": [
+      "\"i sign off.\" (Benjamin Stanley Frohman, 2026-12-10 10:38 AM CT; direct reply in his Zenodo Depositor chat quoting a list that included \"Curve 3936.b1 draft 25024161 can't publish until you sign off on its 8 transcriptions.\")"
+    ],
+    "scope": "All 8 lock entries of BenFrohman/EllipticCurve_3936b1 (tors, inforder, infinite, multiples, intbelow, div1968, nodouble, cond): the paper_claim transcriptions in EllipticCurve3936b1/Semantics.lean. This sign-off covers only this repository, not p2q-genus3-curve.",
+    "note": "Approved by the author on 2026-12-10. The approval covers the transcriptions only: the kernel certifies that the Lean development inhabits the locked, independently transcribed statements; it cannot check that a transcription says what the author meant. No theorem environment, quote, paper_claim, formal_claim, correspondence, locked theorem or Lean code changed when this approval was recorded; the paper gained one sentence in its Reproducibility section saying the transcriptions were approved by the author on 2026-12-10, and only the paper sha256 pins were re-pinned. The named hypotheses GeneratedByP0, RankAtMostOne, IntegralPointsComplete and IntegralXBound remain OPEN."
+  },
   "entries": [
     {
       "id": "tors",
+      "approval": "APPROVED",
+      "approvalEvidence": "\"i sign off.\" (Benjamin Stanley Frohman, 2026-12-10 10:38 AM CT; direct reply in his Zenodo Depositor chat quoting a list that included \"Curve 3936.b1 draft 25024161 can't publish until you sign off on its 8 transcriptions.\")",
       "label": "thm:tors",
       "mainTheorems": [
         "P2qJumps.Curve3936TorsionTrivial.torsion_trivial"
@@ -37,6 +50,8 @@
     },
     {
       "id": "inforder",
+      "approval": "APPROVED",
+      "approvalEvidence": "\"i sign off.\" (Benjamin Stanley Frohman, 2026-12-10 10:38 AM CT; direct reply in his Zenodo Depositor chat quoting a list that included \"Curve 3936.b1 draft 25024161 can't publish until you sign off on its 8 transcriptions.\")",
       "label": "thm:inforder",
       "mainTheorems": [
         "EllipticCurve3936b1.MordellWeil.zsmul_P0_injective"
@@ -50,6 +65,8 @@
     },
     {
       "id": "infinite",
+      "approval": "APPROVED",
+      "approvalEvidence": "\"i sign off.\" (Benjamin Stanley Frohman, 2026-12-10 10:38 AM CT; direct reply in his Zenodo Depositor chat quoting a list that included \"Curve 3936.b1 draft 25024161 can't publish until you sign off on its 8 transcriptions.\")",
       "label": "thm:infinite",
       "mainTheorems": [
         "EllipticCurve3936b1.MordellWeil.points_infinite",
@@ -64,6 +81,8 @@
     },
     {
       "id": "multiples",
+      "approval": "APPROVED",
+      "approvalEvidence": "\"i sign off.\" (Benjamin Stanley Frohman, 2026-12-10 10:38 AM CT; direct reply in his Zenodo Depositor chat quoting a list that included \"Curve 3936.b1 draft 25024161 can't publish until you sign off on its 8 transcriptions.\")",
       "label": "thm:multiples",
       "mainTheorems": [
         "EllipticCurve3936b1.MordellWeil.two_P0",
@@ -78,6 +97,8 @@
     },
     {
       "id": "intbelow",
+      "approval": "APPROVED",
+      "approvalEvidence": "\"i sign off.\" (Benjamin Stanley Frohman, 2026-12-10 10:38 AM CT; direct reply in his Zenodo Depositor chat quoting a list that included \"Curve 3936.b1 draft 25024161 can't publish until you sign off on its 8 transcriptions.\")",
       "label": "thm:intbelow",
       "mainTheorems": [
         "EllipticCurve3936b1.IntegralPoints.integral_points_below"
@@ -91,6 +112,8 @@
     },
     {
       "id": "div1968",
+      "approval": "APPROVED",
+      "approvalEvidence": "\"i sign off.\" (Benjamin Stanley Frohman, 2026-12-10 10:38 AM CT; direct reply in his Zenodo Depositor chat quoting a list that included \"Curve 3936.b1 draft 25024161 can't publish until you sign off on its 8 transcriptions.\")",
       "label": "thm:div1968",
       "mainTheorems": [
         "P2qJumps.Curve3936.integral_point_y_dvd_1968"
@@ -104,6 +127,8 @@
     },
     {
       "id": "nodouble",
+      "approval": "APPROVED",
+      "approvalEvidence": "\"i sign off.\" (Benjamin Stanley Frohman, 2026-12-10 10:38 AM CT; direct reply in his Zenodo Depositor chat quoting a list that included \"Curve 3936.b1 draft 25024161 can't publish until you sign off on its 8 transcriptions.\")",
       "label": "thm:nodouble",
       "mainTheorems": [
         "P2qJumps.Curve3936.no_point_integral_doubling"
@@ -117,6 +142,8 @@
     },
     {
       "id": "cond",
+      "approval": "APPROVED",
+      "approvalEvidence": "\"i sign off.\" (Benjamin Stanley Frohman, 2026-12-10 10:38 AM CT; direct reply in his Zenodo Depositor chat quoting a list that included \"Curve 3936.b1 draft 25024161 can't publish until you sign off on its 8 transcriptions.\")",
       "label": "thm:cond",
       "mainTheorems": [
         "EllipticCurve3936b1.IntegralPoints.complete_of_bound",
