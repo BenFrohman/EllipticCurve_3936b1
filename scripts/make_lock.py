@@ -7,6 +7,7 @@ truth-gate.lock.json. Changing a locked statement needs the author's approval an
 import hashlib, json, re, sys
 
 PAPER = "paper/curve-3936b1.tex"
+APPROVAL_EVIDENCE = "\"i sign off.\" (Benjamin Stanley Frohman, 2026-12-10 10:38 AM CT; direct reply in his Zenodo Depositor chat quoting a list that included \"Curve 3936.b1 draft 25024161 can't publish until you sign off on its 8 transcriptions.\")"
 SEM = "EllipticCurve3936b1/Semantics.lean"
 sha = lambda b: hashlib.sha256(b).hexdigest()
 paper_b = open(PAPER, "rb").read()
@@ -57,13 +58,26 @@ lock = {
                         "EllipticCurve3936b1.MordellWeil.RankAtMostOne",
                         "EllipticCurve3936b1.IntegralPoints.IntegralPointsComplete",
                         "EllipticCurve3936b1.IntegralPoints.IntegralXBound"],
-    "approver": "PENDING AUTHOR APPROVAL (Benjamin Stanley Frohman has not yet signed off on the paper_claim transcriptions)",
+    "approver": "APPROVED by the author on 2026-12-10: Benjamin Stanley Frohman signed off on all 8 paper_claim transcriptions in his own typed words at 10:38 AM CT with \"i sign off.\" (Benjamin Stanley Frohman, 2026-12-10 10:38 AM CT; direct reply in his Zenodo Depositor chat quoting a list that included \"Curve 3936.b1 draft 25024161 can't publish until you sign off on its 8 transcriptions.\"). Scope: the 8 lock entries of this repository only (tors, inforder, infinite, multiples, intbelow, div1968, nodouble, cond); not p2q-genus3-curve.",
+    "approval": {
+      "status": "APPROVED",
+      "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
+      "approvedBy": "Benjamin Stanley Frohman",
+      "approvedAt": "2026-12-10 10:38 AM CT",
+      "evidence": [
+        "\"i sign off.\" (Benjamin Stanley Frohman, 2026-12-10 10:38 AM CT; direct reply in his Zenodo Depositor chat quoting a list that included \"Curve 3936.b1 draft 25024161 can't publish until you sign off on its 8 transcriptions.\")"
+      ],
+      "scope": "All 8 lock entries of BenFrohman/EllipticCurve_3936b1 (tors, inforder, infinite, multiples, intbelow, div1968, nodouble, cond): the paper_claim transcriptions in EllipticCurve3936b1/Semantics.lean. This sign-off covers only this repository, not p2q-genus3-curve.",
+      "note": "Approved by the author on 2026-12-10. The approval covers the transcriptions only: the kernel certifies that the Lean development inhabits the locked, independently transcribed statements; it cannot check that a transcription says what the author meant. No theorem environment, quote, paper_claim, formal_claim, correspondence, locked theorem or Lean code changed when this approval was recorded; the paper gained one sentence in its Reproducibility section saying the transcriptions were approved by the author on 2026-12-10, and only the paper sha256 pins were re-pinned. The named hypotheses GeneratedByP0, RankAtMostOne, IntegralPointsComplete and IntegralXBound remain OPEN."
+    },
     "entries": [],
 }
 for e in entries:
     i = e["id"]
     lock["entries"].append({
-        "id": i, "label": e["label"], "mainTheorems": e["mains"],
+        "id": i, "approval": "APPROVED",
+        "approvalEvidence": APPROVAL_EVIDENCE,
+        "label": e["label"], "mainTheorems": e["mains"],
         "lockedTheorem": "TruthGate.%s_locked" % i,
         "quote": env_of(e["label"]),
         "paperClaimSha256": sha(block("def", "paper_claim_" + i).encode()),

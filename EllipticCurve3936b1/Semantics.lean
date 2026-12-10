@@ -11,7 +11,7 @@ import EllipticCurve3936b1.IntegralPoints
 # Truth Gate semantics lock for `paper/curve-3936b1.tex`
 
 PAPER_PATH: paper/curve-3936b1.tex
-PAPER_SHA256: 33ae8cb84dd5e949b04b46da340107c1cabc16ca42441ccd6a83d0dbd3ae307d
+PAPER_SHA256: 8975bd9e83e84367ca3b16874968a25219036b57643b9ee5915d9d4511b4840f
 PAPER_SECTION: Section 2 (Theorems 2.1 to 2.8) and the "Scope of claims" paragraph of Section 1
 
 For every theorem of the paper there is one lock entry `<id>`:
@@ -26,7 +26,9 @@ For every theorem of the paper there is one lock entry `<id>`:
 The named hypotheses `GeneratedByP0`, `RankAtMostOne`, `IntegralPointsComplete` and
 `IntegralXBound` are OPEN; nothing here proves them.
 
-Approval: PENDING AUTHOR APPROVAL (see TRUTH_GATE.md); no sign-off has been given yet.
+Approval: APPROVED. All 8 paper_claim transcriptions were approved by the author on 2026-12-10:
+Benjamin Stanley Frohman signed off in his own typed words at 10:38 AM CT with "i sign off." (Benjamin Stanley Frohman, 2026-12-10 10:38 AM CT; direct reply in his Zenodo Depositor chat quoting a list that included "Curve 3936.b1 draft 25024161 can't publish until you sign off on its 8 transcriptions.").
+Scope: the 8 lock entries of this repository only; not p2q-genus3-curve (see TRUTH_GATE.md).
 -/
 
 namespace TruthGate
