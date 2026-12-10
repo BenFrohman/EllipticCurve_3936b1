@@ -70,4 +70,4 @@ CC BY 4.0. See [NOTICE](NOTICE). Cite via [CITATION.cff](CITATION.cff).
 
 ## Citation
 
-Benjamin Stanley Frohman, *The elliptic curve 3936.b1: trivial torsion, a point of infinite order and the integral points with x < 20000, kernel-checked in Lean 4*, DOI [10.5281/zenodo.25069660](https://doi.org/10.5281/zenodo.25069660) (reserved on Zenodo for the v2 draft). Previous version v1: [10.5281/zenodo.25024161](https://doi.org/10.5281/zenodo.25024161). See [CITATION.cff](CITATION.cff).
+Benjamin Stanley Frohman, *The elliptic curve 3936.b1: trivial torsion, a point of infinite order and the integral points with x < 20000, kernel-checked in Lean 4*, DOI [10.5281/zenodo.25069660](https://doi.org/10.5281/zenodo.25069660) (version 2, published on Zenodo on 2026-12-10). Version history: v2 10.5281/zenodo.25069660 (current); v1 [10.5281/zenodo.25024161](https://doi.org/10.5281/zenodo.25024161) (superseded). All versions (concept DOI): [10.5281/zenodo.25024160](https://doi.org/10.5281/zenodo.25024160). See [CITATION.cff](CITATION.cff).
