@@ -4,7 +4,7 @@
   "semantics_file": "EllipticCurve3936b1/Semantics.lean",
   "audit_file": "EllipticCurve3936b1/TruthGateAudit.lean",
   "paper_path": "paper/curve-3936b1.tex",
-  "paper_sha256": "8975bd9e83e84367ca3b16874968a25219036b57643b9ee5915d9d4511b4840f",
+  "paper_sha256": "190f0896726ba25bc8ff2d1a9f13c385e1ba62af2d434e97fe749afbd0d3598c",
   "paper_section": "Section 2 (Theorems 2.1 to 2.8) and the Scope of claims paragraph",
   "scope_quote": "\\paragraph{Scope of claims.} The results this paper claims are exactly Theorems~\\ref{thm:tors}, \\ref{thm:inforder}, \\ref{thm:infinite}, \\ref{thm:multiples}, \\ref{thm:intbelow}, \\ref{thm:div1968}, \\ref{thm:nodouble} and~\\ref{thm:cond}; each is kernel-checked in Lean~4 with the standard axioms only, and the Named hypotheses~\\ref{hyp:gen}, \\ref{hyp:rank} and~\\ref{hyp:int} are open and are not claimed.",
   "toolchain": "leanprover/lean4:v4.26.0",
