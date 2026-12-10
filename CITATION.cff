@@ -8,12 +8,12 @@ authors:
     affiliation: "Independent Researcher, Texas, United States"
 license: Apache-2.0
 repository-code: "https://github.com/BenFrohman/EllipticCurve_3936b1"
-date-released: 2026-12-09
+date-released: 2026-12-10
 doi: "10.5281/zenodo.25069660"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25069660"
-    description: "Zenodo DOI reserved for the v2 draft of this paper (draft record 25069660, concept record 25024160)"
+    description: "Zenodo DOI of version 2 of this paper (published record 25069660; concept DOI 10.5281/zenodo.25024160, all versions)"
   - type: doi
     value: "10.5281/zenodo.25024161"
-    description: "Zenodo DOI of the previous version v1"
+    description: "Zenodo DOI of the previous version v1 (superseded)"
