@@ -9,11 +9,17 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/BenFrohman/EllipticCurve_3936b1"
 date-released: 2026-12-09
-doi: "10.5281/zenodo.25069660"
+doi: "10.5281/zenodo.25072110"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.25072110"
+    description: "Zenodo DOI of version 2.1 of this paper (record 25072110)"
+  - type: doi
     value: "10.5281/zenodo.25069660"
-    description: "Zenodo DOI of version 2 of this paper (published record 25069660, https://zenodo.org/records/25069660; concept record 25024160)"
+    description: "Zenodo DOI of the earlier version v2 (published record 25069660)"
   - type: doi
     value: "10.5281/zenodo.25024161"
-    description: "Zenodo DOI of the previous version v1"
+    description: "Zenodo DOI of the earlier version v1"
+  - type: doi
+    value: "10.5281/zenodo.25024160"
+    description: "Zenodo concept DOI (all versions)"

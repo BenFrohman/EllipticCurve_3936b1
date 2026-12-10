@@ -11,7 +11,7 @@ import EllipticCurve3936b1.IntegralPoints
 # Truth Gate semantics lock for `paper/curve-3936b1.tex`
 
 PAPER_PATH: paper/curve-3936b1.tex
-PAPER_SHA256: 9a4b2b5b73b43c2c73d0b90c7f64fb47372a062129af6b83f528dd9bcacf93b2
+PAPER_SHA256: d9bdf12f4b6ce9a00e5474fda7a05318ea2fa402d2872e7c422e84cfec407a4c
 PAPER_SECTION: Section 2 (Theorems 2.1 to 2.8) and the "Scope of claims" paragraph of Section 1
 
 For every theorem of the paper there is one lock entry `<id>`:
