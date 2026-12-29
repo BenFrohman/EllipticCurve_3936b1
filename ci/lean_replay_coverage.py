@@ -24,8 +24,13 @@ Umbrella exemptions:
   printed with its reason.
 
 usage: lean_replay_coverage.py <repo_root> <checker_log> [--built-list FILE]
+       lean_replay_coverage.py --replay MODULE LOG -- CHECKER [ARGS...]
+
+Replay watchdog: samples RSS of the checker process tree every 2 seconds.
+Each output line is written to LOG as it arrives. REPLAY_MEMORY_BUDGET_MB
+sets the budget (default 12000). Crossing it kills the replay and exits 3.
 """
-import pathlib, re, sys
+import pathlib, re, sys, tempfile
 
 LIBDIRS = (".lake/build/lib/lean", ".lake/build/lib", "build/lib")
 
@@ -99,7 +104,193 @@ def imports_of(root, rel):
     return mods
 
 
+import os, signal, subprocess, threading, time
+
+SAMPLE_SECONDS = 2.0
+
+
+def memory_budget_mb():
+    raw = os.environ.get("REPLAY_MEMORY_BUDGET_MB", "").strip() or "12000"
+    try:
+        value = int(raw)
+    except ValueError:
+        raise SystemExit(f"FAIL: REPLAY_MEMORY_BUDGET_MB is not an integer: {raw}")
+    if value <= 0:
+        raise SystemExit(f"FAIL: REPLAY_MEMORY_BUDGET_MB must be positive: {raw}")
+    return value
+
+
+def process_tree_rss_kb(root_pid):
+    """Sum resident memory of root_pid and all of its descendants, from /proc."""
+    parents = {}
+    page_kb = os.sysconf("SC_PAGE_SIZE") // 1024
+    rss = {}
+    try:
+        entries = os.listdir("/proc")
+    except OSError:
+        return 0
+    for e in entries:
+        if not e.isdigit():
+            continue
+        try:
+            with open(f"/proc/{e}/stat", "r", encoding="utf-8", errors="replace") as fh:
+                stat = fh.read()
+            # The command name is in parentheses and may contain spaces.
+            fields = stat[stat.rfind(")") + 2:].split()
+            pid = int(e)
+            parents[pid] = int(fields[1])
+            rss[pid] = max(0, int(fields[21])) * page_kb
+        except (OSError, ValueError, IndexError):
+            continue
+    children = {}
+    for pid, ppid in parents.items():
+        children.setdefault(ppid, []).append(pid)
+    seen, stack = set(), [root_pid]
+    while stack:
+        pid = stack.pop()
+        if pid in seen:
+            continue
+        seen.add(pid)
+        stack.extend(children.get(pid, []))
+    return sum(rss.get(pid, 0) for pid in seen)
+
+
+def replay(mod, log, budget_mb, cmd):
+    """Run the stock checker, teeing each output line to stdout and LOG, and kill
+    the whole process tree if its RSS exceeds the memory budget."""
+    import resource
+    budget_mb = memory_budget_mb() if budget_mb is None else int(budget_mb)
+    limit_kb = budget_mb * 1024
+    log_path = pathlib.Path(log)
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    lock = threading.Lock()
+    fh = open(log, "a", encoding="utf-8", buffering=1)
+
+    def write_log(line, sync=False):
+        with lock:
+            fh.write(line)
+            fh.flush()
+            if sync:
+                os.fsync(fh.fileno())
+
+    def emit(line, sync=False):
+        write_log(line + "\n", sync=sync)
+        print(line, flush=True)
+
+    state = {"peak": 0, "over": False, "signal": None}
+    done = threading.Event()
+    p = None
+    old_handlers = {}
+
+    def kill_tree():
+        if p is None:
+            return
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+
+    def on_signal(signum, frame):
+        state["signal"] = signum
+        kill_tree()
+
+    try:
+        emit(f"memory budget per module: {budget_mb} MB")
+        write_log(f"=== stock replay {mod} ===\n", sync=True)
+        with tempfile.TemporaryDirectory() as td:
+            tf = pathlib.Path(td) / "time.txt"
+            timed = ["/usr/bin/time", "-v", "-o", str(tf)] + list(cmd) if os.path.exists("/usr/bin/time") else list(cmd)
+            if threading.current_thread() is threading.main_thread():
+                for s in (signal.SIGTERM, signal.SIGINT):
+                    old_handlers[s] = signal.signal(s, on_signal)
+            p = subprocess.Popen(timed, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                 text=True, errors="replace", bufsize=1, start_new_session=True)
+
+            def read_output():
+                for line in p.stdout:
+                    write_log(line)
+                    try:
+                        sys.stdout.write(line)
+                        sys.stdout.flush()
+                    except (BrokenPipeError, ValueError):
+                        pass
+
+            reader = threading.Thread(target=read_output, daemon=True)
+            reader.start()
+
+            def check_memory():
+                current = process_tree_rss_kb(p.pid)
+                if current > state["peak"]:
+                    state["peak"] = current
+                if current > limit_kb and not state["over"]:
+                    state["over"] = True
+                    kill_tree()
+
+            check_memory()
+            next_sample = time.monotonic() + SAMPLE_SECONDS
+            while p.poll() is None:
+                remaining = next_sample - time.monotonic()
+                if remaining <= 0:
+                    check_memory()
+                    next_sample = time.monotonic() + SAMPLE_SECONDS
+                    continue
+                try:
+                    p.wait(timeout=min(remaining, SAMPLE_SECONDS))
+                except subprocess.TimeoutExpired:
+                    continue
+            rc = p.wait()
+            reader.join(timeout=5)
+            if reader.is_alive():
+                # A descendant may still hold the output pipe open.
+                kill_tree()
+                reader.join(timeout=2)
+            p.stdout.close() if not reader.is_alive() else None
+            ttxt = tf.read_text(errors="replace") if tf.exists() else ""
+
+        mm = re.search(r"Maximum resident set size \(kbytes\): (\d+)", ttxt)
+        peak_kb = state["peak"]
+        source = "live /proc process-tree RSS"
+        if mm:
+            peak_kb = max(peak_kb, int(mm.group(1)))
+            source = "maximum of /usr/bin/time -v and live /proc process-tree RSS"
+        elif not state["peak"]:
+            after = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+            if after:
+                peak_kb = after
+                source = "getrusage ru_maxrss of child processes"
+
+        write_log(f"exit code {mod}: {rc}\n")
+        emit(f"peak RSS {mod}: {peak_kb} kB ({source})", sync=True)
+        if state["over"] or peak_kb > limit_kb:
+            emit(f"FAIL: memory budget exceeded by {mod}: peak RSS {peak_kb} kB is over the budget of {budget_mb} MB", sync=True)
+            emit(f"partial replay log preserved for {mod}: {log}", sync=True)
+            return 3
+        if state["signal"] is not None:
+            sig = state["signal"]
+            emit(f"FAIL: stock replay of {mod} received signal {sig}; peak RSS {peak_kb} kB", sync=True)
+            return 128 + sig
+        if rc < 0 or rc in (137, 143):
+            sig = -rc if rc < 0 else rc - 128
+            emit(f"FAIL: stock replay of {mod} was terminated by signal {sig} (exit {rc}); peak RSS {peak_kb} kB", sync=True)
+            return rc if rc > 0 else 128 + sig
+        return rc
+    finally:
+        if p is not None and p.poll() is None:
+            kill_tree()
+            p.wait()
+        for s, h in old_handlers.items():
+            signal.signal(s, h)
+        try:
+            fh.flush()
+            os.fsync(fh.fileno())
+        finally:
+            fh.close()
+
 def main(argv):
+    if len(argv) >= 2 and argv[1] == "--replay":
+        if len(argv) < 6 or argv[4] != "--":
+            print(__doc__); return 2
+        return replay(argv[2], argv[3], memory_budget_mb(), argv[5:])
     if len(argv) < 3:
         print(__doc__); return 2
     root = pathlib.Path(argv[1]).resolve()
@@ -143,6 +334,7 @@ def main(argv):
             exempt_ok.append((m, reason, len(imps)))
             covered.add(m)
     print(f"source modules: {len(required)}  replayed: {len(covered)}")
+    print(f"memory budget per module: {memory_budget_mb()} MB (REPLAY_MEMORY_BUDGET_MB)")
     for m in sorted(skipped):
         print(f"skipped (not built by Lake): {files[m]}")
     for m, reason, n in exempt_ok:
