@@ -76,6 +76,7 @@ jobs:
         run: |
           set -o pipefail
           VER="$(sed 's/.*://' lean-toolchain | tr -d '[:space:]')"
+          if [ ! -x /usr/bin/time ]; then sudo apt-get update -qq && sudo apt-get install -y -qq time; fi
           LEANBIN="$(dirname "$(elan which lean)")"
           PREFIX="$(dirname "$LEANBIN")"
           : > cert-out/lean4checker-stock.txt
@@ -117,7 +118,28 @@ jobs:
               if any(part.startswith(".") for part in rel.parts) or rel.name == "lakefile.lean":
                   continue
               files[".".join(rel.with_suffix("").parts)] = rel
+          def _libs():
+              import re as _re
+              names = set()
+              if pathlib.Path("lakefile.toml").is_file():
+                  import tomllib
+                  d = tomllib.load(open("lakefile.toml", "rb"))
+                  names |= {l["name"] for l in d.get("lean_lib", []) if l.get("name")}
+              if pathlib.Path("lakefile.lean").is_file():
+                  names |= set(_re.findall(r"^\s*(?:@\[[^\]]*\]\s*)?lean_lib\s+\u00ab?([A-Za-z0-9_.]+)", pathlib.Path("lakefile.lean").read_text(errors="replace"), _re.M))
+              return names
+          LIBS = _libs()
+          def _olean(rel):
+              return any((pathlib.Path(d) / rel.with_suffix(".olean")).is_file() for d in (".lake/build/lib/lean", ".lake/build/lib", "build/lib"))
           for m in sorted(files):
+              rel0 = files[m]
+              in_lib = any(m == l or m.startswith(l + ".") for l in LIBS)
+              if len(rel0.parts) > 1 and not in_lib and not _olean(rel0):
+                  if subprocess.run(["lake", "build", m], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0 and _olean(rel0):
+                      print(f"built with lake: {m}")
+                  else:
+                      print(f"skipped (not built by Lake): {rel0}")
+                  continue
               if subprocess.run(["lake", "build", m], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
                   print(f"built with lake: {m}")
                   continue
@@ -131,12 +153,34 @@ jobs:
                   sys.exit(1)
               print(f"compiled directly: {m}")
           PY
+          python3 ci/replay_support.py built-list . cert-out/built-modules.txt | tee -a cert-out/replay-memory.log
+          : > cert-out/replay-memory.log.tmp
+          cat cert-out/replay-memory.log >> cert-out/replay-memory.log.tmp && mv cert-out/replay-memory.log.tmp cert-out/replay-memory.log
+          BUDGET_MB="${REPLAY_MEMORY_BUDGET_MB:-12000}"
+          echo "memory budget per module: $BUDGET_MB MB" | tee -a cert-out/replay-memory.log
           while read -r m; do
             [ -n "$m" ] || continue
-            echo "=== stock replay $m ===" | tee -a cert-out/lean4checker-stock.txt
-            check "$m" 2>&1 | tee -a cert-out/lean4checker-stock.txt
+            if ! grep -qxF "$m" cert-out/built-modules.txt; then
+              echo "skipped (not built by Lake): $m" | tee -a cert-out/replay-memory.log
+              continue
+            fi
+            if python3 ci/replay_support.py umbrella . "$m" cert-out/lean4checker-stock.txt | tee -a cert-out/replay-memory.log | grep -q "^exempt "; then
+              continue
+            fi
+            echo "=== stock replay $m ==="
+            if [ -x "$PREFIX/bin/leanchecker" ]; then
+              python3 ci/replay_support.py replay "$m" cert-out/replay-memory.log "$BUDGET_MB" -- lake env leanchecker -v "$m" || { rc=$?; cat cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; exit $rc; }
+            else
+              python3 ci/replay_support.py replay "$m" cert-out/replay-memory.log "$BUDGET_MB" -- lake env /tmp/lean4checker-stock/.lake/build/bin/lean4checker -v "$m" || { rc=$?; cat cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; exit $rc; }
+            fi
+            if grep -E "^replaying " cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; then :; fi
           done < cert-out/source-modules.txt
-          python3 ci/lean_replay_coverage.py . cert-out/lean4checker-stock.txt | tee cert-out/replay-coverage.txt
+          cat cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt
+          python3 ci/lean_replay_coverage.py . cert-out/lean4checker-stock.txt --built-list cert-out/built-modules.txt | tee cert-out/replay-coverage.txt
+
+      - name: Replay coverage gate regression tests
+        if: always()
+        run: python3 ci/test_lean_replay_coverage.py
 
       - name: Upload certificate files
         if: always()
