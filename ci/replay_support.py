@@ -99,55 +99,12 @@ def umbrella(root, mod, log):
 
 
 def replay(mod, log, budget_mb, cmd):
-    import resource
-    before = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
-    with tempfile.TemporaryDirectory() as td:
-        tf = pathlib.Path(td) / "time.txt"
-        timed = ["/usr/bin/time", "-v", "-o", str(tf)] + cmd if os.path.exists("/usr/bin/time") else cmd
-        p = subprocess.Popen(timed, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
-        chunks = []
-        for line in p.stdout:
-            sys.stdout.write(line)
-            sys.stdout.flush()
-            chunks.append(line)
-        rc = p.wait()
-        ttxt = tf.read_text(errors="replace") if tf.exists() else ""
-    out = "".join(chunks)
-    with open(log, "a") as fh:
-        fh.write(f"=== stock replay {mod} ===\n")
-        fh.write(out)
-        if out and not out.endswith("\n"):
-            fh.write("\n")
-        fh.write(f"exit code {mod}: {rc}\n")
-        mm = re.search(r"Maximum resident set size \(kbytes\): (\d+)", ttxt)
-        peak_kb = int(mm.group(1)) if mm else None
-        if peak_kb is None:
-            after = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
-            if after:
-                peak_kb = after
-                fh_note = " (getrusage ru_maxrss of child processes)"
-            else:
-                fh_note = ""
-        else:
-            fh_note = " (/usr/bin/time -v)"
-        if peak_kb is not None:
-            fh.write(f"peak RSS {mod}: {peak_kb} kB{fh_note}\n")
-        else:
-            fh.write(f"peak RSS {mod}: unavailable\n")
-        fh.flush()
-        os.fsync(fh.fileno())
-    if peak_kb is not None:
-        print(f"peak RSS {mod}: {peak_kb} kB")
-    if rc < 0 or rc in (137, 143):
-        sig = -rc if rc < 0 else rc - 128
-        print(f"FAIL: stock replay of {mod} was terminated by signal {sig} (exit {rc}); peak RSS {peak_kb if peak_kb is not None else 'unavailable'} kB")
-        return rc if rc > 0 else 128 + sig
-    if peak_kb is not None and peak_kb > budget_mb * 1024:
-        print(f"FAIL: memory budget exceeded by {mod}: peak RSS {peak_kb} kB is over the budget of {budget_mb} MB")
-        with open(log, "a") as fh:
-            fh.write(f"FAIL: memory budget exceeded by {mod}: peak RSS {peak_kb} kB is over the budget of {budget_mb} MB\n")
-        return 3
-    return rc
+    import importlib.util
+    path = pathlib.Path(__file__).resolve().with_name("lean_replay_coverage.py")
+    spec = importlib.util.spec_from_file_location("lean_replay_coverage", path)
+    gate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gate)
+    return gate.replay(mod, log, budget_mb, cmd)
 
 
 def main(a):

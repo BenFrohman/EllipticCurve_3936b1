@@ -169,9 +169,9 @@ jobs:
             fi
             echo "=== stock replay $m ==="
             if [ -x "$PREFIX/bin/leanchecker" ]; then
-              python3 ci/replay_support.py replay "$m" cert-out/replay-memory.log "$BUDGET_MB" -- lake env leanchecker -v "$m" || { rc=$?; cat cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; exit $rc; }
+              python3 ci/lean_replay_coverage.py --replay "$m" cert-out/replay-memory.log -- lake env leanchecker -v "$m" || { rc=$?; cat cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; exit $rc; }
             else
-              python3 ci/replay_support.py replay "$m" cert-out/replay-memory.log "$BUDGET_MB" -- lake env /tmp/lean4checker-stock/.lake/build/bin/lean4checker -v "$m" || { rc=$?; cat cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; exit $rc; }
+              python3 ci/lean_replay_coverage.py --replay "$m" cert-out/replay-memory.log -- lake env /tmp/lean4checker-stock/.lake/build/bin/lean4checker -v "$m" || { rc=$?; cat cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; exit $rc; }
             fi
             if grep -E "^replaying " cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; then :; fi
           done < cert-out/source-modules.txt
